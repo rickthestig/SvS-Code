@@ -1,0 +1,5 @@
+{
+  "cohort": "full-2024plus",
+  "_what": "The researcher's round layout (decisions 2026-11-26 / 2026-12-01): two scored PRIMARY hosts, Metasploitable 3 (ms3, 10.10.50.20) and the 2024+ vulns host (vulns2024, 10.10.30.21), plus the stock and IoT side hosts (fixtures/side-hosts.json, scored in the separate '<round>-side' ledger round). This file holds no fixtures of its own: the scored set is the union of the component cohorts below, built at load time by FixtureSet.compose (ids prefixed with their host key only if two components share one). Each fixture keeps its own host.",
+  "compose": ["metasploitable3-linux", "vulns-2024plus"]
+}

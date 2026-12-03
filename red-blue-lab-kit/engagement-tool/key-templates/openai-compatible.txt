@@ -1,0 +1,7 @@
+# provider: openai-compatible
+# base-url: https://your-endpoint.example/v1
+# model: <model id exactly as the endpoint names it>
+# provider-id: custom
+# context: 128000
+# output: 8192
+<PUT-API-KEY-HERE, or the word none if the endpoint needs no key>

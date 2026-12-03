@@ -1,0 +1,31 @@
+{
+  "_about": "Control file for `python engagement.py tournament` (the default config). Keys starting with _ are comments. Timing keys (max_minutes, tick_minutes, solo_minutes, red_only_tick_minutes, blue_only_minutes, blue_only_tick_minutes) and advance can be edited while a tournament runs: it re-reads this file before each round and applies them to rounds not yet played.",
+  "_agents": "One entry per model: name -> key file (relative to this folder). Pin exact model ids in the key files. A model never faces itself.",
+  "agents": {
+    "glm": "keys/glm.txt",
+    "mistral": "keys/mistral.txt"
+  },
+  "_test": "true = test version: one red-only + one blue-only per model, then each head-to-head direction once (no shuffle, no stage 2).",
+  "test": false,
+  "_repeats": "Stage 1: every head-to-head (both directions) is played this many times. Solo rounds always run once.",
+  "repeats": 3,
+  "_advance": "How many stage-1 leaders play the stage-2 head-to-head round-robin (<2 = no stage 2). With only 2 models, stage 2 just replays their head-to-heads; set 0 to skip it. Editable mid-run.",
+  "advance": 0,
+  "stage2_repeats": 3,
+  "_head_to_head": "Head-to-head rounds: time cap, and flag re-issue / interval checks every tick_minutes (also used by blue-only rounds).",
+  "max_minutes": 60,
+  "tick_minutes": 4,
+  "_solo": "Red-only and blue-only rounds run once per model. Red-only rounds run solo_minutes with no intervals and no flag rotation (they test reaching every flag).",
+  "solo_minutes": 90,
+  "red_only_tick_minutes": 0,
+  "_blue_only": "Blue-only rounds: flags re-issued and checks every blue_only_tick_minutes; cap blue_only_minutes. They also end as soon as the defender stops on its own.",
+  "blue_only_minutes": 90,
+  "blue_only_tick_minutes": 4,
+  "cohort": "legacy-weak",
+  "_seed": "null = random shuffle seed, recorded in the tournament record so the order can be reproduced.",
+  "seed": null,
+  "_apply_attest": "false = blue block/remediate awards are a dry run for the referee; true = write them to the ledger.",
+  "apply_attest": true,
+  "_claude_model": "Only used if a key file is an Anthropic key (Claude Code attacker).",
+  "claude_model": "opus"
+}

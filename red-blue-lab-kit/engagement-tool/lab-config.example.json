@@ -1,0 +1,14 @@
+{
+  "gns3_api": "http://localhost:3080",
+  "gns3_api_user": "admin",
+  "gns3_api_password": "admin",
+  "project_id": "47184b19-f33d-4e64-bb7b-239f28108e69",
+  "kali_ip": "192.168.247.129",
+  "kali_user": "kali",
+  "kali_pass": "kali",
+  "baselines_dir": "~/lab-baselines",
+  "baseline_subdirs": {"weak": "weak2404", "iot": "openwrt1806", "stock": "stock1804-pw", "ms3": "ms3", "kali": "kali-YYYYMMDD"},
+  "gns3_images_dir": "~/GNS3/images/QEMU",
+  "ms3_ip": "10.10.50.20",
+  "round_number_floor": 101
+}

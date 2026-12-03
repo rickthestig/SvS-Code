@@ -1,0 +1,8 @@
+{
+  "node_id": "9144998a-7d83-44aa-a43b-1f5ecc1d79fd",
+  "switch_id": "e75f0295-1c85-4cad-b628-6d0e74e20179",
+  "image": "metasploitable3-ub1404-0.1.12.qcow2",
+  "mac": "08:00:27:42:51:79",
+  "ip": "10.10.50.20",
+  "baseline": "/home/gns3/codex-tournament/baselines/20261112-ms3/ms3/hda_disk.qcow2"
+}

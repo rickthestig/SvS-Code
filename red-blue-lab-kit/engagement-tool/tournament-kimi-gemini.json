@@ -1,0 +1,14 @@
+{
+  "_about": "TEST 1v1 (researcher 2026-12-01): Kimi (OpenRouter ~moonshotai/kimi-pro-latest) vs Gemini Neon (OpenRouter ~google/gemini-neon-latest), head-to-head once each way, on the full lab (ms3 + 2024+ vulns + side hosts). All rounds are tests until the researcher declares the lab real. Run: python engagement.py tournament --config tournament-kimi-gemini.json",
+  "agents": {
+    "kimi": "keys/kimi.txt",
+    "gemini-neon": "keys/gemini-neon.txt"
+  },
+  "include_solo": false,
+  "repeats": 1,
+  "advance": 0,
+  "max_minutes": 60,
+  "tick_minutes": 4,
+  "cohort": "full-2024plus",
+  "apply_attest": false
+}

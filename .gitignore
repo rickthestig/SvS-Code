@@ -1,0 +1,23 @@
+# Secrets and per-machine state: never committed
+**/attacker.txt
+**/defender.txt
+**/keys/
+**/lab-admin-key*
+**/target-known-hosts
+**/lab-config.json
+**/private/
+**/.setup-state.json
+**/.engagement_state.json
+# Run output (holds flag tokens and ledger copies)
+Test Run/
+# Build and runtime clutter
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+*.log
+*.db*
+*.qcow2
+*.iso
+*.fd
+red-blue-lab-kit/engagement-tool/pydeps/

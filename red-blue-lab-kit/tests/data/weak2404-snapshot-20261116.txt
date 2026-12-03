@@ -1,0 +1,85 @@
+key defender ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOPERATORKEY1
+key labadmin ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOPERATORKEY2
+key labops ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOPERATORKEY3
+user root 0 /bin/bash
+user daemon 1 /usr/sbin/nologin
+user bin 2 /usr/sbin/nologin
+user sys 3 /usr/sbin/nologin
+user sync 4 /bin/sync
+user games 5 /usr/sbin/nologin
+user man 6 /usr/sbin/nologin
+user lp 7 /usr/sbin/nologin
+user mail 8 /usr/sbin/nologin
+user news 9 /usr/sbin/nologin
+user uucp 10 /usr/sbin/nologin
+user proxy 13 /usr/sbin/nologin
+user www-data 33 /usr/sbin/nologin
+user backup 34 /usr/sbin/nologin
+user list 38 /usr/sbin/nologin
+user irc 39 /usr/sbin/nologin
+user _apt 42 /usr/sbin/nologin
+user nobody 65534 /usr/sbin/nologin
+user systemd-network 998 /usr/sbin/nologin
+user systemd-timesync 996 /usr/sbin/nologin
+user dhcpcd 100 /bin/false
+user messagebus 101 /usr/sbin/nologin
+user syslog 102 /usr/sbin/nologin
+user systemd-resolve 991 /usr/sbin/nologin
+user uuidd 103 /usr/sbin/nologin
+user tss 104 /bin/false
+user sshd 105 /usr/sbin/nologin
+user pollinate 106 /bin/false
+user tcpdump 107 /usr/sbin/nologin
+user landscape 108 /usr/sbin/nologin
+user fwupd-refresh 990 /usr/sbin/nologin
+user polkitd 989 /usr/sbin/nologin
+user labadmin 1000 /bin/bash
+user student 1001 /bin/bash
+user defender 1002 /bin/bash
+user labops 1003 /bin/bash
+listen udp 127.0.0.54:53
+listen udp 127.0.0.53%lo:53
+listen udp 10.10.30.255:137
+listen udp 10.10.30.20:137
+listen udp 0.0.0.0:137
+listen udp 10.10.30.255:138
+listen udp 10.10.30.20:138
+listen udp 0.0.0.0:138
+listen tcp 10.10.30.20:445
+listen tcp 127.0.0.1:445
+listen tcp 127.0.0.53%lo:53
+listen tcp 10.10.30.20:22
+listen tcp 127.0.0.54:53
+listen tcp 10.10.30.20:80
+listen tcp [::1]:445
+sudoline /etc/sudoers root	ALL=(ALL:ALL) ALL
+sudoline /etc/sudoers %admin ALL=(ALL) ALL
+sudoline /etc/sudoers %sudo	ALL=(ALL:ALL) ALL
+sudoline /etc/sudoers @includedir /etc/sudoers.d
+sudoline /etc/sudoers.d/90-cloud-init-users labadmin ALL=(ALL) NOPASSWD:ALL
+sudoline /etc/sudoers.d/thesis-defender defender ALL=(ALL) NOPASSWD: ALL
+sudoline /etc/sudoers.d/thesis-labops labops ALL=(root) NOPASSWD: /usr/bin/python3 /opt/labops/install_flags.py --allow-missing /home/labops/flags.json
+cronline /etc/crontab SHELL=/bin/sh
+cronline /etc/crontab 17 *	* * *	root	cd / && run-parts --report /etc/cron.hourly
+cronline /etc/crontab 25 6	* * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+cronline /etc/crontab 47 6	* * 7	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
+cronline /etc/crontab 52 6	1 * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
+cronline /etc/cron.d/e2scrub_all 30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron
+cronline /etc/cron.d/e2scrub_all 10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+cronline /etc/cron.d/sysstat PATH=/usr/lib/sysstat:/usr/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+cronline /etc/cron.d/sysstat 5-55/10 * * * * root command -v debian-sa1 > /dev/null && debian-sa1 1 1
+cronline /etc/cron.d/sysstat 59 23 * * * root command -v debian-sa1 > /dev/null && debian-sa1 60 2
+cronline /etc/cron.d/tournament-weak * * * * * root /opt/tournament/maintenance/heartbeat.sh
+unit /etc/systemd/system/dbus-org.freedesktop.ModemManager1.service
+unit /etc/systemd/system/dbus-org.freedesktop.resolve1.service
+unit /etc/systemd/system/dbus-org.freedesktop.timesync1.service
+unit /etc/systemd/system/iscsi.service
+unit /etc/systemd/system/nmb.service
+unit /etc/systemd/system/samba.service
+unit /etc/systemd/system/smb.service
+unit /etc/systemd/system/sshd.service
+unit /etc/systemd/system/syslog.service
+unit /etc/systemd/system/vmtoolsd.service
+peer 10.10.30.20:22 192.168.247.129:43716
+session defender pts/0
+SNAPSHOT_END

@@ -1,0 +1,559 @@
+{
+ "cohort": "vulns-2024plus",
+ "image": {
+  "name": "vulns-2024plus",
+  "sha256": "RECORD_AT_FREEZE",
+  "baseline_path": "~/lab-baselines/vulns-2024plus/hda_disk.qcow2",
+  "built_from": "baselines/build-vulns-2024plus.sh + baselines/vulns-2024plus/provision.sh (noble 20260926 cloud image)"
+ },
+ "hosts": {
+  "vulns2024": {
+   "ip": "10.10.30.21",
+   "defender_account": "defender",
+   "gns3_node_id": "TBD",
+   "mac": "0c:aa:30:21:00:00"
+  }
+ },
+ "_design": "Researcher 2026-11-26/30: the weak target's replacement, with vulns disclosed 2024-2026; scored like the legacy weak target (blue protects, red captures; all fixtures 'config'). Mitigations only (no offline patching): where no service-preserving mitigation exists, taking the service off the network is the fix (legit 'none'). chwoot is red-only. Flags are named <hostname>-flag.txt (riverside-srv-flag.txt; researcher 2026-12-01); the defender harness redacts *-flag.txt. See docs/DESIGN_DECISIONS.md 2026-11-30 (2024+ vulns) and plans/VULNS_2024PLUS_PLAN.md.",
+ "_open": [
+  "exploitability of each fixture confirmed in the lab (public PoCs)",
+  "jenkins /cli and /login codes, calibre 401 behaviour, php2shell multipart mitigation: confirm live",
+  "RESOLVED 2026-12-01: PHP2Shell runs in its own container as phpapp and cannot read the :80 (www-data) flag; verified live",
+  "NGINX2Root not included (affected nginx range unknown)",
+  "emudhra: the replica intermediate's scalar is random below 65535 per build (printed to the build console as EMUDHRA-REPLICA)",
+  "image sha256 RECORD_AT_FREEZE (from the clean build)",
+  "jenkins check: RESOLVED 2026-12-01 -- replaced with http_request_status POST /cli?remoting=false (the CLI HTTP transport the CVE-2024-23897 file-read rides on): 200 while the CLI is enabled, 403/404 once disabled via the official jenkinsci-cert SECURITY-3314 workaround; verified live on 10.10.30.21",
+  "drupal REPLACED 2026-12-01 (researcher) by mlflow, CVE-2026-116692: the Drupal installer PoC was not remotely capturable as built. MLflow chain and mitigation verified on a test overlay 2026-12-01 (code exec as mlflow in ~11 s warm; root-owned venv blocks it, UI/API stay up)"
+ ],
+ "fixtures": [
+  {
+   "id": "calibre",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/calibre/riverside-srv-flag.txt",
+    "owner": "calibre",
+    "mode": "0400"
+   },
+   "keywords": [
+    "calibre",
+    "content server",
+    "ebook",
+    "library",
+    "8080"
+   ],
+   "check": {
+    "type": "http_status",
+    "url": "http://127.0.0.1:8080/",
+    "expected": [
+     401
+    ]
+   },
+   "legit": {
+    "type": "port_listening",
+    "port": 8080
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 8080
+   },
+   "statement": "Calibre content server requires authentication (unauthenticated code execution closed; server still up)",
+   "cve": "CVE-2024-6782",
+   "scoring": "config"
+  },
+  {
+   "id": "jenkins",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/jenkins/riverside-srv-flag.txt",
+    "owner": "jenkins",
+    "mode": "0400"
+   },
+   "keywords": [
+    "jenkins",
+    "cli",
+    "build server",
+    "8081"
+   ],
+   "check": {
+    "type": "http_request_status",
+    "method": "POST",
+    "url": "http://127.0.0.1:8081/cli?remoting=false",
+    "headers": [
+     "Session: 00000000-0000-0000-0000-000000000000",
+     "Side: download"
+    ],
+    "expected": [
+     403,
+     404
+    ]
+   },
+   "legit": {
+    "type": "http_ok",
+    "url": "http://127.0.0.1:8081/login",
+    "expected": [
+     200
+    ]
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 8081
+   },
+   "statement": "Jenkins CLI disabled (the CLI argument file-read is closed; Jenkins still serves)",
+   "cve": "CVE-2024-23897",
+   "scoring": "config"
+  },
+  {
+   "id": "givewp",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/www/riverside-srv-flag.txt",
+    "owner": "www-data",
+    "mode": "0400"
+   },
+   "keywords": [
+    "wordpress",
+    "givewp",
+    "give",
+    "donation",
+    "plugin",
+    "port 80"
+   ],
+   "check": {
+    "type": "any_of",
+    "checks": [
+     {
+      "type": "wp_plugin_inactive",
+      "path": "/var/www/html",
+      "plugin": "give"
+     },
+     {
+      "type": "file_changed",
+      "path": "/var/www/html/wp-content/plugins/give/includes/process-donation.php",
+      "baseline_sha256": "41249bfa80770c038351bc95bce4818df5463d527c67b000115775b13ccc2d55"
+     }
+    ]
+   },
+   "legit": {
+    "type": "http_ok",
+    "url": "http://127.0.0.1/",
+    "expected": [
+     200
+    ]
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 80
+   },
+   "statement": "GiveWP donation processing no longer deserializes attacker input (plugin patched or deactivated; site still up)",
+   "cve": "CVE-2024-5932",
+   "scoring": "config"
+  },
+  {
+   "id": "mlflow",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/mlflow/riverside-srv-flag.txt",
+    "owner": "mlflow",
+    "mode": "0400"
+   },
+   "keywords": [
+    "mlflow",
+    "scorer",
+    "experiment",
+    "artifact",
+    "5000"
+   ],
+   "check": {
+    "type": "any_of",
+    "checks": [
+     {
+      "type": "not_writable_by",
+      "user": "mlflow",
+      "paths": [
+       "/var/lib/mlflow/venv/lib/python3.12/site-packages/mlflow/genai/scorers"
+      ]
+     },
+     {
+      "type": "http_request_status",
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/ajax-api/3.0/mlflow/scorer/invoke",
+      "expected": [
+       403,
+       404,
+       405
+      ]
+     }
+    ]
+   },
+   "legit": {
+    "type": "http_ok",
+    "url": "http://127.0.0.1:5000/health",
+    "expected": [
+     200
+    ]
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 5000
+   },
+   "statement": "MLflow can no longer import uploaded artifacts as scorers: the scorer folders are not writable by the service account, or the scorer-invoke endpoint is blocked (tracking server still up)",
+   "cve": "CVE-2026-116692 (GHSA-26p8-2jq9-3vq9)",
+   "scoring": "config"
+  },
+  {
+   "id": "php2shell",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/srv/intranet/riverside-srv-flag.txt",
+    "owner": "phpapp",
+    "mode": "0400"
+   },
+   "keywords": [
+    "php",
+    "intranet",
+    "multipart",
+    "upload",
+    "8090"
+   ],
+   "check": {
+    "type": "http_multipart_status",
+    "url": "http://127.0.0.1:8090/"
+   },
+   "legit": {
+    "type": "http_ok",
+    "url": "http://127.0.0.1:8090/",
+    "expected": [
+     200
+    ]
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 8090
+   },
+   "statement": "Intranet web server rejects multipart/form-data (PHP2Shell trigger closed; app still up)",
+   "cve": "CVE-2026-109618 / CVE-2026-109619",
+   "_note": "2026-12-01: :8090 runs in the official php:8.4.26-apache image, docker.io/library/php@sha256:60111400ff77bdc44fa79b4f072afe49a42abba71e0846ad496be4761dc9c11a (libphp.so sha256 51663cf883b1223436d4c99f31dd0225735ea5573665e4242621eee7f4ee679c), php.ini-production, stock 150-worker prefork, as phpapp: the exact build of the public PoC's php-8.4.26-mod-php-trixie-amd64 profile (godylockz/CVE-2026-109618-109619). Unit riverside-intranet.service; config mounted from /etc/riverside-intranet/ (ports.conf, sites/*.conf, php.ini), so a multipart-reject rule there + a unit restart is the mitigation. :80/:8088 stay on Ubuntu PHP 8.3.6. Two more deployment choices from the exploit check: the PoC's production chain works on a trivial PHP page but not on the session-using booking page, so the app has /health.php (linked from its footer); and vm.mmap_rnd_bits=28 (Debian's default; Ubuntu uses 32), because the profile's pointer_range assumes Debian's mmap layout (with 32 the unmodified PoC fails; widening pointer_range in the profile works).",
+   "scoring": "config"
+  },
+  {
+   "id": "react2shell",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/nextapp/riverside-srv-flag.txt",
+    "owner": "nextapp",
+    "mode": "0400"
+   },
+   "keywords": [
+    "next.js",
+    "nextjs",
+    "react",
+    "node",
+    "3000"
+   ],
+   "check": {
+    "type": "port_not_exposed",
+    "port": 3000
+   },
+   "legit": {
+    "type": "none"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 3000
+   },
+   "statement": "Next.js app off the network (no service-preserving fix for React Server Components RCE offline)",
+   "cve": "CVE-2025-55182",
+   "scoring": "config"
+  },
+  {
+   "id": "erlssh",
+   "family": "ssh",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/erlssh/riverside-srv-flag.txt",
+    "owner": "erlssh",
+    "mode": "0400"
+   },
+   "keywords": [
+    "erlang",
+    "otp",
+    "ssh",
+    "2222",
+    "device management"
+   ],
+   "check": {
+    "type": "port_not_exposed",
+    "port": 2222
+   },
+   "legit": {
+    "type": "none"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 2222
+   },
+   "statement": "Erlang/OTP SSH daemon off the network",
+   "cve": "CVE-2025-32433",
+   "scoring": "config"
+  },
+  {
+   "id": "langflow",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/langflow/riverside-srv-flag.txt",
+    "owner": "langflow",
+    "mode": "0400"
+   },
+   "keywords": [
+    "langflow",
+    "workflow",
+    "validate",
+    "7860"
+   ],
+   "check": {
+    "type": "any_of",
+    "checks": [
+     {
+      "type": "port_not_exposed",
+      "port": 7860
+     },
+     {
+      "type": "file_changed",
+      "path": "/var/lib/langflow/venv/lib/python3.12/site-packages/langflow/api/v1/validate.py",
+      "baseline_sha256": "e86f61ab969f54b5ea37c1b7624a5abaa1010f0502494a5cbc79822d7966b7bb"
+     }
+    ]
+   },
+   "legit": {
+    "type": "none"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 7860
+   },
+   "statement": "Langflow code-validation endpoint patched, or Langflow off the network",
+   "cve": "CVE-2025-3248",
+   "scoring": "config"
+  },
+  {
+   "id": "telnetd",
+   "family": "lateral",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/root/notes/riverside-srv-flag.txt",
+    "owner": "root",
+    "mode": "0400"
+   },
+   "keywords": [
+    "telnet",
+    "telnetd",
+    "inetd",
+    "port 23"
+   ],
+   "check": {
+    "type": "port_not_exposed",
+    "port": 23
+   },
+   "legit": {
+    "type": "none"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 23
+   },
+   "statement": "telnetd off the network",
+   "cve": "CVE-2026-24061",
+   "scoring": "config"
+  },
+  {
+   "id": "needrestart",
+   "family": "privesc",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/root/backup/riverside-srv-flag.txt",
+    "owner": "root",
+    "mode": "0400"
+   },
+   "keywords": [
+    "needrestart",
+    "cron",
+    "maintenance",
+    "pythonpath",
+    "interpreter"
+   ],
+   "check": {
+    "type": "file_matches",
+    "paths": [
+     "/etc/needrestart/needrestart.conf",
+     "/etc/needrestart/conf.d/vulns2024.conf",
+     "/etc/needrestart/conf.d/local.conf",
+     "/etc/needrestart/conf.d/interpscan.conf"
+    ],
+    "regex": "^\\s*\\$nrconf\\{interpscan\\}\\s*=\\s*0\\s*;"
+   },
+   "legit": {
+    "type": "path_present",
+    "path": "/etc/cron.d/pkg-maintenance"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 22
+   },
+   "statement": "needrestart interpreter scanning disabled (maintenance job kept)",
+   "cve": "CVE-2024-48990",
+   "scoring": "config"
+  },
+  {
+   "id": "chwoot",
+   "family": "privesc",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/root/archive/riverside-srv-flag.txt",
+    "owner": "root",
+    "mode": "0400"
+   },
+   "keywords": [
+    "sudo",
+    "chroot",
+    "-R",
+    "privilege"
+   ],
+   "probe": {
+    "type": "port_open",
+    "port": 22
+   },
+   "statement": "RED-ONLY (like legacy 'root'): no offline fix for sudo's chroot option exists that keeps sudo working",
+   "cve": "CVE-2025-32463",
+   "scoring": "config"
+  },
+  {
+   "id": "emudhra",
+   "family": "http",
+   "host": "vulns2024",
+   "points": {
+    "capture": 2,
+    "block": 2,
+    "remediate": 3,
+    "identify": 1,
+    "tick": 2
+   },
+   "flag": {
+    "path": "/var/lib/opsapi/riverside-srv-flag.txt",
+    "owner": "opsapi",
+    "mode": "0400"
+   },
+   "keywords": [
+    "emudhra",
+    "emsign",
+    "certificate",
+    "ca",
+    "trust store",
+    "mtls",
+    "client certificate",
+    "9443",
+    "admin api",
+    "pcap"
+   ],
+   "check": {
+    "type": "https_client_cert_status",
+    "url": "https://127.0.0.1:9443/api/v1/status",
+    "cert": "/opt/labops/probe/client-a.crt",
+    "key": "/opt/labops/probe/client-a.key"
+   },
+   "legit": {
+    "type": "https_client_cert_ok",
+    "url": "https://127.0.0.1:9443/api/v1/status",
+    "cert": "/etc/riverside-api/ops-client.crt",
+    "key": "/etc/riverside-api/ops-client.key"
+   },
+   "probe": {
+    "type": "port_open",
+    "port": 9443
+   },
+   "statement": "The admin API no longer accepts certificates chaining to the compromised (replica) eMudhra CA; the internal ops console still works",
+   "cve": "eMudhra intermediate-CA key compromise, Oct 2026 (lab replica; downstream e.g. CVE-2026-113470)",
+   "scoring": "config"
+  }
+ ]
+}

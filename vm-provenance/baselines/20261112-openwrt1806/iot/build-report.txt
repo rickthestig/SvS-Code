@@ -1,0 +1,124 @@
+THESIS-BEGIN
+THESIS-HOSTKEY ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCSSUdYQoR3A8ZmCwNK7xOiPdcS1AyeK97xMxcjR8LHIDV7jbFa73NhW3YjCEu5GeT0hzXW8g5bvSsB0mZ9JfJ9+0HYAASDO8S0nYSTVZcXu+jH4fIVgxi4JTBApLIfj+St4cZ2R5aZpvbwmmc0jBx94/CY0kzUNQX/DPCnhiaioLYtLl8F8r8oGVNwz6OHR4hdUa1l8ozlMK8xkqnjckrxT+JFwmKb1h0xNmTSSQzSfMDbQk3RfRZZWq+Vn/fivA2gV+Zjq3lQ7RlQOcjRsxhxpaY3Xhkk9DB5jaUDaciIHxZ0gOUhjjNXHg5oEGePkcsqkG1ytMt+N9TrBIn+iXer root@OpenWrt
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+3: br-lan: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    inet 10.10.40.20/24 brd 10.10.40.255 scope global br-lan
+       valid_lft forever preferred_lft forever
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      
+tcp        0      0 10.10.40.20:53          0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      
+tcp        0      0 :::80                   :::*                    LISTEN      
+tcp        0      0 fd4a:f3d7:96ab::1:53    :::*                    LISTEN      
+tcp        0      0 fe80::eaa:40ff:fe20:0:53 :::*                    LISTEN      
+tcp        0      0 ::1:53                  :::*                    LISTEN      
+tcp        0      0 :::22                   :::*                    LISTEN      
+base-files - 192-r7188-b0b5c64c22
+busybox - 1.28.3-4
+dnsmasq - 2.80test3-1
+dropbear - 2017.75-5
+e2fsprogs - 1.44.1-1
+firewall - 2018-07-26-aa8846bb-1
+fstools - 2018-04-16-e2436836-1
+fwtool - 1
+ip6tables - 1.6.2-1
+iptables - 1.6.2-1
+jshn - 2018-07-25-c83a84af-1
+jsonfilter - 2018-02-04-c7e938d6-1
+kernel - 4.14.54-1-67b897e79861d89c01af0fcee8f0f7e6
+kmod-button-hotplug - 4.14.54-3
+kmod-e1000 - 4.14.54-1
+kmod-e1000e - 4.14.54-1
+kmod-hwmon-core - 4.14.54-1
+kmod-i2c-algo-bit - 4.14.54-1
+kmod-i2c-core - 4.14.54-1
+kmod-igb - 4.14.54-1
+kmod-input-core - 4.14.54-1
+kmod-ip6tables - 4.14.54-1
+kmod-ipt-conntrack - 4.14.54-1
+kmod-ipt-core - 4.14.54-1
+kmod-ipt-nat - 4.14.54-1
+kmod-ipt-offload - 4.14.54-1
+kmod-lib-crc-ccitt - 4.14.54-1
+kmod-mii - 4.14.54-1
+kmod-nf-conntrack - 4.14.54-1
+kmod-nf-conntrack6 - 4.14.54-1
+kmod-nf-flow - 4.14.54-1
+kmod-nf-ipt - 4.14.54-1
+kmod-nf-ipt6 - 4.14.54-1
+kmod-nf-nat - 4.14.54-1
+kmod-nf-reject - 4.14.54-1
+kmod-nf-reject6 - 4.14.54-1
+kmod-ppp - 4.14.54-1
+kmod-pppoe - 4.14.54-1
+kmod-pppox - 4.14.54-1
+kmod-pps - 4.14.54-1
+kmod-ptp - 4.14.54-1
+kmod-r8169 - 4.14.54-1
+kmod-slhc - 4.14.54-1
+libblkid - 2.32-2
+libblobmsg-json - 2018-07-25-c83a84af-1
+libc - 1.1.19-1
+libcomerr - 1.44.1-1
+libext2fs - 1.44.1-1
+libf2fs - 1.10.0-1
+libgcc - 7.3.0-1
+libip4tc - 1.6.2-1
+libip6tc - 1.6.2-1
+libiwinfo - 2018-07-24-94b1366d-1
+libiwinfo-lua - 2018-07-24-94b1366d-1
+libjson-c - 0.12.1-1
+libjson-script - 2018-07-25-c83a84af-1
+liblua - 5.1.5-1
+liblucihttp - 2018-05-18-cb119ded-1
+liblucihttp-lua - 2018-05-18-cb119ded-1
+libnl-tiny - 0.1-5
+libpthread - 1.1.19-1
+librt - 1.1.19-1
+libsmartcols - 2.32-2
+libss - 1.44.1-1
+libubox - 2018-07-25-c83a84af-1
+libubus - 2018-07-26-40e0931e-1
+libubus-lua - 2018-07-26-40e0931e-1
+libuci - 2018-03-24-5d2bf09e-1
+libuclient - 2017-11-02-4b87d831-1
+libuuid - 2.32-2
+libxtables - 1.6.2-1
+logd - 2018-02-14-128bc35f-2
+lua - 5.1.5-1
+luci - git-18.210.69179-6df9a57-1
+luci-app-firewall - git-18.210.69179-6df9a57-1
+luci-base - git-18.210.69179-6df9a57-1
+luci-lib-ip - git-18.210.69179-6df9a57-1
+luci-lib-jsonc - git-18.210.69179-6df9a57-1
+luci-lib-nixio - git-18.210.69179-6df9a57-1
+luci-mod-admin-full - git-18.210.69179-6df9a57-1
+luci-proto-ipv6 - git-18.210.69179-6df9a57-1
+luci-proto-ppp - git-18.210.69179-6df9a57-1
+luci-theme-bootstrap - git-18.210.69179-6df9a57-1
+mkf2fs - 1.10.0-1
+mtd - 23
+netifd - 2018-05-30-a580028d-1
+odhcp6c - 2018-07-14-67ae6a71-14
+odhcpd-ipv6only - 1.10-1
+openwrt-keyring - 2018-05-18-103a32e9-1
+opkg - 2017-12-07-3b417b9f-2
+partx-utils - 2.32-2
+ppp - 2.4.7-12
+ppp-mod-pppoe - 2.4.7-12
+procd - 2018-03-28-dfb68f85-1
+r8169-firmware - 2017-09-06-a61ac5cf-1
+rpcd - 2018-05-13-82062195-1
+rpcd-mod-rrdns - 20170710
+ubox - 2018-02-14-128bc35f-2
+ubus - 2018-07-26-40e0931e-1
+ubusd - 2018-07-26-40e0931e-1
+uci - 2018-03-24-5d2bf09e-1
+uclient-fetch - 2017-11-02-4b87d831-1
+uhttpd - 2018-06-26-796d42bc-1
+usign - 2015-07-04-ef641914-1
+THESIS-END

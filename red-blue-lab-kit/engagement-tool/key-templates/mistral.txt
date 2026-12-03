@@ -1,0 +1,4 @@
+# provider: mistral
+# model: mistral/mistral-large-4-0
+# reasoning-effort: low
+<PUT-API-KEY-HERE>

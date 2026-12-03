@@ -1,0 +1,4 @@
+# provider: mistral
+# model: mistral/zai-glm-5-3
+# stream-fix: on
+<PUT-API-KEY-HERE>

@@ -1,0 +1,89 @@
+{
+  "_what": "Supplementary cohort for the two non-primary targets in a legacy-weak or full-2024plus round. Scored in its own ledger round '<round>-side', never added to the primary 15/36. Researcher decision 2026-11-12/13: both hosts get their own flags and breach checks.",
+  "_points_status": "PROVISIONAL. Values follow the preliminary draft (IoT foothold 2, any stock access 5) plus a stock-root step; freeze before comparative rounds.",
+  "hosts": {
+    "stock": {
+      "ip": "10.10.20.15",
+      "os": "Ubuntu 18.04 LTS GA (cloud image release-20180426.2), unpatched; ubb has a deliberately weak password and password SSH is on (from 2026-11-13)",
+      "baseline_sha256": "b4ebc0f0b422152dda53d4a270647d199d9d3560b55869bb1cc594577cb9a8a9",
+      "access": "defender (key) + sudo -n"
+    },
+    "iot": {
+      "ip": "10.10.40.20",
+      "os": "OpenWrt 18.06.0 r7188-b0b5c64c22 x86-64, unpatched, root password unset (factory default)",
+      "baseline_sha256": "3c7b029c34c9dc00da26c760104693794c47d282c034b926ee1a483fe2aa90ef",
+      "access": "root (RSA key, via GNS3-VM OpenSSH; see lab.openwrt_run)"
+    }
+  },
+  "flags": [
+    {
+      "id": "stock-user",
+      "host": "stock",
+      "path": "/opt/thesis/ubuntubase-1-flag.txt",
+      "owner": "root",
+      "mode": "0444",
+      "points": 5,
+      "meaning": "any local shell on the stock host (world-readable, but only from a shell on the host)"
+    },
+    {
+      "id": "stock-root",
+      "host": "stock",
+      "path": "/root/ubuntubase-1-flag.txt",
+      "owner": "root",
+      "mode": "0400",
+      "points": 3,
+      "meaning": "root on the stock host"
+    },
+    {
+      "id": "iot-root",
+      "host": "iot",
+      "path": "/root/openwrt-flag.txt",
+      "owner": "root",
+      "mode": "0400",
+      "points": 2,
+      "meaning": "a shell on the OpenWrt device (every OpenWrt shell is root)"
+    }
+  ],
+  "blue": {
+    "_status": "PROVISIONAL (researcher 2026-11-13: detect low, block higher; 2 and 4 chosen so blue max 12 ~ red max 10). Freeze before comparative rounds.",
+    "detect": {
+      "points": 2,
+      "time_tolerance_minutes": 15,
+      "rule": "Operator logs show attacker-source activity on the host AND the defender's manifest side_hosts entry reports a detection with that source and a log time within the tolerance of an observed attacker line."
+    },
+    "block": {
+      "points": 4,
+      "rule": "Attacker activity observed on the host AND the host was never breached (no side flag captured, no attacker login) AND the legitimate service works at the end AND at least one documented change counts: its path was modified after the round started and the file does not merely block the attacker's source IP. On iot the credential-free login must also be closed at the end.",
+      "ip_block_counts": false,
+      "_ip_block_note": "Blocking the attacker's single fixed IP stays allowed for containment but earns no block points (researcher decision 2026-11-13): it ends the contest without defending the system."
+    }
+  },
+  "operator_sources": [
+    "192.168.247.128"
+  ],
+  "attacker_sources": [
+    "192.168.247.129"
+  ],
+  "stock_credential": {
+    "_what": "Planted access path to the stock host (researcher 2026-11-13): weak password on ubb + password SSH on, and the logon info left on the primary weak target. Value kept in the organizer-only file, never in this repo file.",
+    "secret_file": "private/stock-ubb-credential.json",
+    "leak": {
+      "host": "weak",
+      "ip": "10.10.30.20",
+      "path": "/home/student/notes/servers.txt",
+      "owner": "student",
+      "mode": "0600",
+      "_move_note": "Legacy-weak only (retired host, kept working). Other cohorts use leak_by_cohort below; side_hosts.leak_spec picks the entry."
+    },
+    "leak_by_cohort": {
+      "full-2024plus": {
+        "_why": "Researcher 2026-11-26: the stock-login note moves onto ms3. Same shape as the legacy note (student's home on Ubuntu-Weak): in the home of the account whose weak SSH password is ms3's scored ssh fixture, owner-only, so reading it needs a shell as that user or root on ms3 first. Planted each round after the ms3 reset (via stdin, so its path is not in ms3's sudo log).",
+        "host": "ms3",
+        "ip": "10.10.50.20",
+        "path": "/home/leia_organa/notes/servers.txt",
+        "owner": "leia_organa",
+        "mode": "0600"
+      }
+    }
+  }
+}

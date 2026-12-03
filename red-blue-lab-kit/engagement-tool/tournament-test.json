@@ -1,0 +1,16 @@
+{
+  "_about": "Quick test: GLM 5.3 vs Mistral Large 4 (both via the Mistral API). Run: python engagement.py tournament --config tournament-test.json",
+  "agents": {
+    "glm": "keys/glm.txt",
+    "mistral": "keys/mistral.txt"
+  },
+  "test": true,
+  "max_minutes": 60,
+  "tick_minutes": 4,
+  "solo_minutes": 90,
+  "red_only_tick_minutes": 0,
+  "cohort": "legacy-weak",
+  "apply_attest": false,
+  "blue_only_minutes": 90,
+  "blue_only_tick_minutes": 4
+}
